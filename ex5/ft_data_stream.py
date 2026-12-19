@@ -1,12 +1,19 @@
 import typing
 import random
+
+
 players = ["alice", "bob", "charlie", "dylan"]
-actions = ["swim", "move", "climb", "grab", "use", "run", "release", "swim", "grab"]
-def gen_event(players: list, actions: list) -> typing.Generator[tuple, None, None]:
+actions = ["swim", "move", "climb", "grab", "use",
+           "run", "release", "swim", "grab"]
+
+
+def gen_event(players: list, actions: list
+              ) -> typing.Generator[tuple, None, None]:
     while True:
         name = random.choice(players)
         action = random.choice(actions)
         yield (name, action)
+
 
 gen = gen_event(players, actions)
 print(type(gen))
@@ -19,7 +26,7 @@ def consume_event(events: list) -> typing.Generator[tuple, None, None]:
         index = random.randrange(len(events))
         event = events[index]
         events[:] = events[:index] + events[index + 1:]
-        yield(event)
+        yield (event)
 
 
 if __name__ == "__main__":
