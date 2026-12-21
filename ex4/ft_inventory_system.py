@@ -1,7 +1,7 @@
 import sys
 
 
-def parse_inventory():
+def parse_inventory() -> dict:
     inventory = {}
     for arg in sys.argv[1:]:
         item_name = ""
@@ -19,7 +19,7 @@ def parse_inventory():
             print(f"Error - invalid parameter '{arg}'")
             continue
         try:
-            quantity = int(quantity_str)
+            int(quantity_str)
         except ValueError as e:
             print(f"Quantity error for '{item_name}': {e}")
             continue
@@ -35,7 +35,7 @@ if __name__ == "__main__":
     inventory = parse_inventory()
     print(f"Got inventory: {inventory}")
     print(f"Item list: {list(inventory.keys())}")
-    print(f"Total quantity of the {len(list(inventory.keys()))}"
+    print(f"Total quantity of the {len(list(inventory.keys()))} "
           f"items: {sum(inventory.values())}")
     for item in inventory:
         percentages = (inventory[item] / sum(inventory.values())) * 100

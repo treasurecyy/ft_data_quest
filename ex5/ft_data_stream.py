@@ -7,7 +7,7 @@ actions = ["swim", "move", "climb", "grab", "use",
            "run", "release", "swim", "grab"]
 
 
-def gen_event(players: list, actions: list
+def gen_event(players: list = players, actions: list = actions
               ) -> typing.Generator[tuple, None, None]:
     while True:
         name = random.choice(players)
@@ -16,9 +16,6 @@ def gen_event(players: list, actions: list
 
 
 gen = gen_event(players, actions)
-print(type(gen))
-print(next(gen))
-print(next(gen))
 
 
 def consume_event(events: list) -> typing.Generator[tuple, None, None]:

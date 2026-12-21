@@ -12,7 +12,7 @@ if __name__ == "__main__":
                         if name[0] >= "A" and name[0] <= "Z"]
     print(f"New list of capitalized names only: {only_cap_players}")
 
-    scores = {name: random.randint(1, 1000) for name in players}
+    scores = {name: random.randint(1, 1000) for name in capitalized_players}
     print("Score dict: ", scores)
     avg_score = round(sum(scores.values()) / len(scores), 2)
     print("Score average is ", avg_score)
